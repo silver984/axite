@@ -1,8 +1,13 @@
 if(NOT WIN32)
-  message(FATAL_ERROR "axite doesn't support the current operating system")
+  message(FATAL_ERROR "Axite doesn't support the current operating system")
+  endif()
+  
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+  message(FATAL_ERROR "Axite is strictly 64-bit")
 endif()
 
 add_library(axite SHARED)
+set_target_properties(axite PROPERTIES OUTPUT_NAME "axite-2.2091-x86_64")
 
 include(GenerateExportHeader)
 
@@ -15,11 +20,10 @@ generate_export_header(
 include(GNUInstallDirs)
 
 target_include_directories(
-  axite
-  PUBLIC
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+  axite PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/2.2091>
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
 file(GLOB_RECURSE AXITE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)

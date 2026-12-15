@@ -1,7 +1,7 @@
 #include <windows.h>
 
 DWORD load_axite(LPVOID) {
-  LoadLibraryW(L"axite.dll");
+  LoadLibraryW(L"axite-2.2091-x86_64.dll");
   return 0;
 }
 

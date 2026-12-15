@@ -1,5 +1,3 @@
-#include "../fn_wrap.h"
-
 #include <axite/libcocos2d/CCDataVisitor.h>
 
 namespace cocos2d {

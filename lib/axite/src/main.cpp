@@ -1,4 +1,5 @@
 #include "addr.h"
+#include "fn_wrap.h"
 
 #include <windows.h>
 
@@ -9,17 +10,16 @@
 namespace axite {
 
 void setup() {
-  if (!AllocConsole()) return;
+  if (AllocConsole()) {
+    FILE* fp;
+    freopen_s(&fp, "CONOUT$", "w", stdout);
+    freopen_s(&fp, "CONOUT$", "w", stderr);
+    freopen_s(&fp, "CONIN$", "r", stdin);
+    std::ios::sync_with_stdio();
+  }
 
-  FILE* fp;
-  freopen_s(&fp, "CONOUT$", "w", stdout);
-  freopen_s(&fp, "CONOUT$", "w", stderr);
-  freopen_s(&fp, "CONIN$", "r", stdin);
-
-  std::ios::sync_with_stdio();
-
-  // just to see
   std::println("{:#x} | {:#x} | {:#x}", base_addr(L"GeometryDash.exe"), base_addr(L"libcocos2d.dll"), base_addr(nullptr));
+  fn_wrap_handler::get()->resolve_all_and_clear();
 }
 
 } // namespace axite
@@ -29,6 +29,5 @@ BOOL APIENTRY DllMain(HMODULE, DWORD reason, LPVOID) {
     axite::setup();
     return TRUE;
   }
-
   return TRUE;
 }
