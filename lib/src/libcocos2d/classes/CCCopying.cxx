@@ -1,9 +1,19 @@
+#include <whiskey/fn_wrap.h>
 #include <whiskey/libcocos2d/classes/CCCopying.h>
-#include <whiskey/libcocos2d/classes/CCObject.h>
+
+namespace {
+
+wsky::fn_wrap<void (*)(cocos2d::CCCopying*)> const cocos2d_CCCopying_ctor("??0CCCopying@cocos2d@@QEAA@XZ");
+
+}
 
 namespace cocos2d {
 
-CCObject* CCCopying::copyWithZone ( CCZone* pZone ) {
+CCCopying::CCCopying() {
+  cocos2d_CCCopying_ctor(this);
+}
+
+CCObject* CCCopying::copyWithZone(CCZone* p1) {
   return nullptr;
 }
 

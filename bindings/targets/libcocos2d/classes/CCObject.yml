@@ -52,9 +52,9 @@ class:
         - { type: DS_Dictionary*, name: null }
 
       specifiers: []
-      byte-instructions:
-        inline-definition: |
-          return nullptr;
+      byte-instructions: null
+      inline-definition: |
+        return nullptr;
 
   member-functions:
     # ?isEqual@CCObject@cocos2d@@UEAA_NPEBV12@@Z
@@ -65,9 +65,9 @@ class:
 
       specifiers: [virtual]
       qualifiers: []
-      byte-instructions:
-        inline-definition: |
-          return this == ${param_1};
+      byte-instructions: null
+      inline-definition: |
+        return this == ${param_1};
 
     # ?acceptVisitor@CCObject@cocos2d@@UEAAXAEAVCCDataVisitor@2@@Z
     - name: acceptVisitor
@@ -77,9 +77,9 @@ class:
       
       specifiers: [virtual]
       qualifiers: []
-      byte-instructions:
-        inline-definition: |
-          return ${param_1}.visitObject(this);
+      byte-instructions: null
+      inline-definition: |
+        return ${param_1}.visitObject(this);
 
     # ?encodeWithCoder@CCObject@cocos2d@@UEAAXPEAVDS_Dictionary@@@Z
     - name: encodeWithCoder
@@ -109,18 +109,18 @@ class:
       args: null
       specifiers: [virtual]
       qualifiers: []
-      byte-instructions:
-        inline-definition: |
-          return false;
+      byte-instructions: null
+      inline-definition: |
+        return false;
 
     # ?getTag@CCObject@cocos2d@@UEBAHXZ
     - name: getTag
       return-type: std::int32_t
       specifiers: [virtual]
       qualifiers: [const]
-      byte-instructions:
-        inline-definition: |
-          return m_nTag;
+      byte-instructions: null
+      inline-definition: |
+        return m_nTag;
 
     # ?setTag@CCObject@cocos2d@@UEAAXH@Z
     - name: setTag

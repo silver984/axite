@@ -8,10 +8,10 @@ AccessModifierOffset: -1
 NamespaceIndentation: None
 IndentPPDirectives: BeforeHash
 
-ColumnLimit: 100
+ColumnLimit: 140
 MaxEmptyLinesToKeep: 1
 
-InsertBraces: true
+InsertBraces: false
 BreakBeforeBraces: Attach
 
 ReflowComments: Always
@@ -19,13 +19,13 @@ AlwaysBreakTemplateDeclarations: Yes
 AlignAfterOpenBracket: Align
 AlignOperands: AlignAfterOperator
 
-AllowShortFunctionsOnASingleLine: Empty
-AllowShortIfStatementsOnASingleLine: Never
-AllowShortLoopsOnASingleLine: false
-AllowShortBlocksOnASingleLine: Empty
-AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Always
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
 AllowShortLambdasOnASingleLine: Empty
-AllowShortEnumsOnASingleLine: false
+AllowShortEnumsOnASingleLine: true
 AllowShortCompoundRequirementOnASingleLine: true
 
 AlignConsecutiveAssignments:
@@ -35,8 +35,8 @@ AlignConsecutiveMacros: Consecutive
 AlignConsecutiveBitFields: Consecutive
 AlignConsecutiveDeclarations:
   Enabled: true
-  AcrossEmptyLines: true
-  AcrossComments: true
+  AcrossEmptyLines: false
+  AcrossComments: false
 AlignConsecutiveShortCaseStatements:
   Enabled: true
 AlignArrayOfStructures: Left
@@ -55,10 +55,4 @@ QualifierAlignment: Right
 SortIncludes:
   Enabled: true
 
-SpacesInParens: Custom
-SpacesInParensOptions:
-  InConditionalStatements: true
-  InCStyleCasts: true
-  InEmptyParentheses: true
-  Other: true
-SpaceBeforeParens: Always
+SpaceAfterCStyleCast: true

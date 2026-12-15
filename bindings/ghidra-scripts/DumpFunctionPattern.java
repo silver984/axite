@@ -1,171 +1,76 @@
 // @category Whiskey
 
 import ghidra.app.script.GhidraScript;
-import ghidra.program.model.address.Address;
 import ghidra.program.model.address.AddressSetView;
 import ghidra.program.model.listing.*;
 
 public class DumpFunctionPattern extends GhidraScript {
-  private static final int MAX_FUNCTION_SIZE = 4096;
-  private static final int BYTES_PER_LINE = 16;
+  static final int BYTES_PER_LINE = 16;
 
   @Override
   public void run() throws Exception {
-    Function f = getFunctionContaining(currentAddress);
-
-    if (f == null) {
+    Function fn = getFunctionContaining(currentAddress);
+  
+    if (fn == null) {
       println("No function at cursor");
       return;
     }
 
-    AddressSetView body = f.getBody();
-    Address start = body.getMinAddress();
-    Address end = body.getMaxAddress();
-
-    if (start == null || end == null) {
-      println("Invalid function body");
-      return;
-    }
-
-    long len = end.subtract(start) + 1;
-
-    if (len <= 0 || len > MAX_FUNCTION_SIZE) {
-      println("Function too large or invalid: " + len);
-      return;
-    }
-
-    int size = (int) len;
-
-    byte[] bytes = new byte[size];
-    boolean[] wild = new boolean[size];
-
-    try {
-      currentProgram.getMemory().getBytes(start, bytes);
-    } catch (Exception e) {
-      println("Unable to read function memory: " + e.getMessage());
-      return;
-    }
-
-    Listing listing = currentProgram.getListing();
-    InstructionIterator iter = listing.getInstructions(body, true);
-
-    while (iter.hasNext()) {
-      Instruction insn = iter.next();
-
-      long offset = insn.getAddress().subtract(start);
-      int insnLength = insn.getLength();
-
-      // Ensure the instruction starts inside the function range.
-      if (offset < 0 || offset >= size) {
-        continue;
-      }
-
-      // Ensure the entire instruction fits inside the range.
-      if (insnLength <= 0 || offset + insnLength > size) {
-        continue;
-      }
-
-      int off = (int) offset;
-
-      byte[] ib;
-
-      try {
-        ib = insn.getBytes();
-      } catch (Exception e) {
-        continue;
-      }
-
-      if (ib == null || ib.length != insnLength || ib.length == 0) {
-        continue;
-      }
-
-      int op = ib[0] & 0xFF;
-
-      if (ib.length < 2) {
-        continue;
-      }
-
-      if (op == 0xE8 || op == 0xE9) {
-        // CALL/JMP rel32
-        wildcard(wild, off, ib.length, 1, 4);
-
-      } else if (op == 0xEB) {
-        // JMP rel8
-        wildcard(wild, off, ib.length, 1, 1);
-
-      } else if (op >= 0x70 && op <= 0x7F) {
-        // JCC rel8
-        wildcard(wild, off, ib.length, 1, 1);
-
-      } else if (op == 0x0F &&
-                 ib.length >= 6 &&
-                 (ib[1] & 0xF0) == 0x80) {
-        // JCC rel32
-        wildcard(wild, off, ib.length, 2, 4);
-
-      } else if ((op == 0x48 || op == 0x4C) &&
-                 ib.length >= 7 &&
-                 (ib[1] & 0xFF) == 0x8D) {
-        // LEA RIP-relative
-        if ((ib[2] & 0xC7) == 0x05) {
-          wildcard(wild, off, ib.length, 3, 4);
-        }
-      }
-    }
-
+    AddressSetView body = fn.getBody();
+    InstructionIterator instructions = currentProgram.getListing().getInstructions(body, true);
     StringBuilder sb = new StringBuilder();
+    int byteCount = 0;
 
-    for (int i = 0; i < size; i++) {
-      if (wild[i]) {
-        sb.append("??");
-      } else {
-        sb.append(String.format("%02X", bytes[i] & 0xFF));
+    while (instructions.hasNext()) {
+      byte[] bytes = instructions.next().getBytes();
+
+      if (bytes.length == 0) {
+          continue;
       }
 
-      if (i + 1 < size) {
-        sb.append(' ');
+      int op = bytes[0] & 0xff;
+      Integer wildOffset = null;
+
+      // CALL/JMP rel32 and JMP rel8
+      if (op == 0xe8 ||
+          op == 0xe9 ||
+          op == 0xeb) {
+          wildOffset = 1;
+      }
+      // JCC rel8
+      else if (op >= 0x70 && op <= 0x7f) {
+          wildOffset = 1;
+      }
+      // JCC rel32
+      else if (bytes.length >= 6 &&
+               op == 0x0f &&
+               (bytes[1] & 0xf0) == 0x80) {
+          wildOffset = 2;
+      }
+      // RIP-relative LEA
+      else if (bytes.length >= 7 &&
+               (op == 0x48 || op == 0x4c) &&
+               (bytes[1] & 0xff) == 0x8d &&
+               (bytes[2] & 0xc7) == 0x05) {
+        wildOffset = 3;
       }
 
-      if ((i + 1) % BYTES_PER_LINE == 0) {
-        sb.append('\n');
+      for (int i = 0; i < bytes.length; i++) {
+        if (byteCount > 0) {
+          sb.append(byteCount % BYTES_PER_LINE == 0 ? '\n' : ' ');
+        }
+
+        if (wildOffset != null && i >= wildOffset) {
+          sb.append("??");
+        } else {
+          sb.append(String.format("%02X", bytes[i] & 0xff));
+        }
+
+        byteCount++;
       }
     }
 
-    println("Function: " + f.getName() + " @ " + f.getEntryPoint());
-    println("Size: " + size + " bytes");
+    println("Function: " + fn.getName() + " @ " + fn.getEntryPoint());
     println(sb.toString());
-  }
-
-  private void wildcard(
-      boolean[] wild,
-      int instructionOffset,
-      int instructionLength,
-      int operandOffset,
-      int operandLength
-  ) {
-    // Validate operand boundaries within the instruction.
-    if (operandOffset < 0 ||
-        operandLength <= 0 ||
-        operandOffset + operandLength > instructionLength) {
-      return;
-    }
-
-    // Validate instruction boundaries within the function.
-    if (instructionOffset < 0 ||
-        instructionOffset + instructionLength > wild.length) {
-      return;
-    }
-
-    int start = instructionOffset + operandOffset;
-    int end = start + operandLength;
-
-    // Final defensive check.
-    if (start < 0 || end > wild.length) {
-      return;
-    }
-
-    for (int i = start; i < end; i++) {
-      wild[i] = true;
-    }
   }
 }

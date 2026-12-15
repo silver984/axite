@@ -266,36 +266,36 @@ class:
         ?? ??
     
     # ?getArrayForKey@DS_Dictionary@@QEAAPEAVCCArray@cocos2d@@PEBD_N@Z
-    # - name: getArrayForKey
-    #   return-type: CCArray*
-    #   args:
-    #     - { type: char const*, name: null }
-    #     - { type: bool, name: null }
+    - name: getArrayForKey
+      return-type: CCArray*
+      args:
+        - { type: char const*, name: null }
+        - { type: bool, name: null }
 
-    #   specifiers: []
-    #   qualifiers: []
-    #   byte-instructions: >
-    #     48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 
-    #     48 83 EC 60 48 8B 05 85 48 19 00 48 33 C4 48 89 
-    #     44 24 50 48 8B F9 45 84 C0 75 ?? E8 ?? ?? ?? ?? 
-    #     84 C0 75 ?? E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? E8 ?? 
-    #     ?? ?? ?? 48 8B E8 48 8D 15 ?? ?? ?? ?? 48 8B CF 
-    #     E8 ?? ?? ?? ?? 48 8B CF E8 ?? ?? ?? ?? 8B F0 33 
-    #     DB 85 C0 0F 8E ?? ?? ?? ?? 0F 1F 80 00 00 00 00 
-    #     44 8B C3 48 8D 54 24 30 48 8B CF E8 ?? ?? ?? ?? 
-    #     90 48 8D 54 24 30 48 83 7C 24 48 0F 48 0F 47 54 
-    #     24 30 48 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 
-    #     8B D0 48 8B CD E8 ?? ?? ?? ?? 90 48 8B 54 24 48 
-    #     48 83 FA 0F 76 ?? 48 FF C2 48 8B 4C 24 30 48 8B 
-    #     C1 48 81 FA 00 10 00 00 72 ?? 48 83 C2 27 48 8B 
-    #     49 F8 48 2B C1 48 83 E8 08 48 83 F8 1F 77 ?? E8 
-    #     ?? ?? ?? ?? FF C3 3B DE 7C ?? 48 8B 8F D8 00 00 
-    #     00 48 8B C1 48 2B 87 D0 00 00 00 48 C1 F8 03 48 
-    #     83 F8 01 76 ?? 48 8D 41 F8 48 89 87 D8 00 00 00 
-    #     48 8B C5 48 8B 4C 24 50 48 33 CC E8 ?? ?? ?? ?? 
-    #     4C 8D 5C 24 60 49 8B 5B 18 49 8B 6B 20 49 8B 73 
-    #     28 49 8B E3 5F C3 48 C7 44 24 20 00 00 00 00 45 
-    #     33 C9 45 33 C0 33 D2 33 C9 FF 15 E9 0F 0D 00
+      specifiers: []
+      qualifiers: []
+      byte-instructions: >
+        48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 
+        48 83 EC 60 48 8B 05 85 48 19 00 48 33 C4 48 89 
+        44 24 50 48 8B F9 45 84 C0 75 ?? E8 ?? ?? ?? ?? 
+        84 C0 75 ?? E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? E8 ?? 
+        ?? ?? ?? 48 8B E8 48 8D 15 ?? ?? ?? ?? 48 8B CF 
+        E8 ?? ?? ?? ?? 48 8B CF E8 ?? ?? ?? ?? 8B F0 33 
+        DB 85 C0 0F 8E ?? ?? ?? ?? 0F 1F 80 00 00 00 00 
+        44 8B C3 48 8D 54 24 30 48 8B CF E8 ?? ?? ?? ?? 
+        90 48 8D 54 24 30 48 83 7C 24 48 0F 48 0F 47 54 
+        24 30 48 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 
+        8B D0 48 8B CD E8 ?? ?? ?? ?? 90 48 8B 54 24 48 
+        48 83 FA 0F 76 ?? 48 FF C2 48 8B 4C 24 30 48 8B 
+        C1 48 81 FA 00 10 00 00 72 ?? 48 83 C2 27 48 8B 
+        49 F8 48 2B C1 48 83 E8 08 48 83 F8 1F 77 ?? E8 
+        ?? ?? ?? ?? FF C3 3B DE 7C ?? 48 8B 8F D8 00 00 
+        00 48 8B C1 48 2B 87 D0 00 00 00 48 C1 F8 03 48 
+        83 F8 01 76 ?? 48 8D 41 F8 48 89 87 D8 00 00 00 
+        48 8B C5 48 8B 4C 24 50 48 33 CC E8 ?? ?? ?? ?? 
+        4C 8D 5C 24 60 49 8B 5B 18 49 8B 6B 20 49 8B 73 
+        28 49 8B E3 5F C3 48 C7 44 24 20 00 00 00 00 45 
+        33 C9 45 33 C0 33 D2 33 C9 FF 15 E9 0F 0D 00
     
     # ?getBoolForKey@DS_Dictionary@@QEAA_NPEBD@Z
     - name: getBoolForKey
@@ -327,7 +327,7 @@ class:
 
   fields:
     - { type: std::uint64_t, name: unk0x08, length: null }
-    - { type: std::byte, name: unk0x10, length: 0xC0 }
+    - { type: std::byte, name: unk0x10, length: 0xc0 }
     - { type: std::uint64_t, name: unk0xd0, length: null }
     - { type: std::int64_t, name: unk0xd8, length: null }
     - { type: std::uint64_t, name: unk0xe0, length: null }
