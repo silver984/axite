@@ -22,8 +22,8 @@ CCObject::~CCObject() {
   cocos2d_CCObject_dtor(this);
 }
 
-void CCObject::acceptVisitor(CCDataVisitor* p1) {
-  // todo
+void CCObject::acceptVisitor(CCDataVisitor& p1) {
+  p1.visitObject(this);
 }
 
 bool CCObject::canEncode() {

@@ -4,11 +4,11 @@
 
 namespace cocos2d {
 
-struct WHISKEY_EXPORT CCCopying {
-  CCCopying();
+struct CCZone;
 
-  /// @note not hookable
-  virtual class CCObject* copyWithZone(class CCZone* p1);
+struct WHISKEY_EXPORT CCCopying {
+  /// @note Out of line
+  virtual class CCObject* copyWithZone(CCZone* pZone);
 };
 
 } // namespace cocos2d

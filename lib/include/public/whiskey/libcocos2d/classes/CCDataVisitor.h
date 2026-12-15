@@ -4,34 +4,42 @@
 
 namespace cocos2d {
 
+struct CCObject;
+struct CCArray;
+struct CCBool;
+struct CCDictionary;
+struct CCDouble;
+struct CCFloat;
+struct CCInteger;
+struct CCSet;
+struct CCString;
+
 struct WHISKEY_EXPORT CCDataVisitor {
-  virtual ~CCDataVisitor();
+  virtual void visitObject(CCObject const* p) = 0;
 
-  virtual void unk_vf_1() = 0;
+  /// @note Out of line
+  virtual void visit(CCArray const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCArray const* p1);
+  /// @note Out of line
+  virtual void visit(CCBool const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCBool const* p1);
+  /// @note Out of line
+  virtual void visit(CCDictionary const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCDictionary const* p1);
+  /// @note Out of line
+  virtual void visit(CCDouble const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCDouble const* p1);
+  /// @note Out of line
+  virtual void visit(CCFloat const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCFloat const* p1);
+  /// @note Out of line
+  virtual void visit(CCInteger const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCInteger const* p1);
+  /// @note Out of line
+  virtual void visit(CCSet const* p);
 
-  /// @note not hookable
-  virtual void visit(class CCSet const* p1);
-
-  /// @note not hookable
-  virtual void visit(class CCString const* p1);
+  /// @note Out of line
+  virtual void visit(CCString const* p);
 };
 
 } // namespace cocos2d

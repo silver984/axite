@@ -4,47 +4,51 @@
 #include <whiskey/libcocos2d/classes/CCCopying.h>
 #include <whiskey/libcocos2d/enums/CCObjectType.h>
 
+struct DS_Dictionary;
+
 namespace cocos2d {
+
+struct CCDataVisitor;
 
 struct WHISKEY_EXPORT CCObject : CCCopying {
   CCObject();
   virtual ~CCObject();
 
-  /// @note not hookable
-  virtual void acceptVisitor(class CCDataVisitor* p1);
+  /// @note Out of line
+  virtual void acceptVisitor(CCDataVisitor& visitor);
 
-  /// @note not hookable
+  /// @note Out of line
   virtual bool canEncode();
 
-  /// @note not hookable
-  virtual void encodeWithCoder(class DS_Dictionary* p1);
+  /// @note Out of line
+  virtual void encodeWithCoder(DS_Dictionary* p1);
 
-  /// @note not hookable
+  /// @note Out of line
   CCObject* copy();
 
-  /// @note not hookable
-  static CCObject* createWithCoder(class DS_Dictionary* p1);
+  /// @note Out of line
+  static CCObject* createWithCoder(DS_Dictionary* p1);
 
-  /// @note not hookable
+  /// @note Out of line
   virtual void update(float p1);
 
-  /// @note not hookable
+  /// @note Out of line
   virtual bool isEqual(CCObject const* p1);
 
-  /// @note not hookable
+  /// @note Out of line
   bool isSingleReference() const;
 
-  /// @note not hookable
+  /// @note Out of line
   virtual int getTag() const;
 
   void         release();
   void         retain();
   unsigned int retainCount() const;
 
-  /// @note not hookable
+  /// @note Out of line
   void setObjType(CCObjectType p1);
 
-  /// @note not hookable
+  /// @note Out of line
   virtual void setTag(int p1);
 
   unsigned int m_uID;
