@@ -55,6 +55,7 @@ int main(int argc, char* argv[]) {
 
     ImGui::NewFrame();
 
+    glClear(GL_COLOR_BUFFER_BIT);
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
     SDL_GL_SwapWindow(window);
