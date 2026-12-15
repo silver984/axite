@@ -14,7 +14,7 @@ class:
       specifiers: []
       byte-instructions:
         inline-definition: |
-          WHISKEY_ASSERT_TODO_INLINE_DEF();
+          AXITE_ASSERT_TODO_INLINE_DEF();
   
   static-functions: null
   member-functions: null
