@@ -8,5 +8,6 @@ project(axite VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/axite/bin)
 
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/axite)
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lib/zlib1)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/scanner)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/sdk)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/zlib1)

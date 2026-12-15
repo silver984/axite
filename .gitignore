@@ -2,6 +2,6 @@
 /.vs/
 /.vscode/
 /build/
-/vendor/
+/sdk/vendor/frida-gum
 /.clangd
 /CMakeUserPresets.json

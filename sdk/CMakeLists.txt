@@ -1,9 +1,9 @@
 if(NOT WIN32)
-  message(FATAL_ERROR "Axite doesn't support the current operating system")
+  message(FATAL_ERROR "Axite SDK doesn't support the current operating system")
   endif()
   
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
-  message(FATAL_ERROR "Axite is strictly 64-bit")
+  message(FATAL_ERROR "Axite SDK is strictly 64-bit")
 endif()
 
 add_library(axite SHARED)
@@ -78,7 +78,7 @@ install(
 )
 
 set(AXITE_TMP_DIR ${CMAKE_BINARY_DIR}/.tmp)
-set(FRIDA_GUM_DIR ${CMAKE_SOURCE_DIR}/vendor/frida-gum)
+set(FRIDA_GUM_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vendor/frida-gum)
 
 if(NOT IS_DIRECTORY ${FRIDA_GUM_DIR})
   set(FRIDA_GUM_DEVKIT_FILENAME frida-gum-devkit-17.25.2-windows-x86_64.tar.xz)

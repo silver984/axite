@@ -1,6 +1,7 @@
 #include "addr.h"
 #include "fn_wrap.h"
 
+#include <cstdlib>
 #include <windows.h>
 
 #include <cstdio>
@@ -10,6 +11,8 @@
 namespace axite {
 
 void setup() {
+  std::system("AxiteScanner");
+
   if (AllocConsole()) {
     FILE* fp;
     freopen_s(&fp, "CONOUT$", "w", stdout);
