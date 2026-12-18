@@ -39,11 +39,11 @@ add_library(glad STATIC ${GLAD_DIR}/src/glad.c)
 target_include_directories(glad PUBLIC ${GLAD_DIR}/include)
 
 CPMAddPackage(
-  NAME imgui
+  NAME              imgui
   GITHUB_REPOSITORY ocornut/imgui
-  GIT_TAG v1.92.9-docking
-  GIT_SHALLOW TRUE
-  DOWNLOAD_ONLY TRUE
+  GIT_TAG           v1.92.9-docking
+  GIT_SHALLOW       TRUE
+  DOWNLOAD_ONLY     TRUE
 )
 
 add_library(

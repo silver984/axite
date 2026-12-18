@@ -4,7 +4,7 @@
 
 namespace axite {
 
-uintptr_t base_addr(wchar_t const* name);
-uintptr_t resolve_fn_addr(char const* fn_sig);
+uintptr_t libbaseaddr(wchar_t const* name = nullptr);
+uintptr_t resolvefnaddr(char const* fnsig);
 
 } // namespace axite

@@ -1,13 +1,18 @@
 #include <windows.h>
 
-DWORD load_axite(LPVOID) {
-  LoadLibraryW(L"axite-2.2091-x86_64.dll");
+namespace {
+
+DWORD loadaxite(LPVOID) {
+  LoadLibraryW(L"Axite.dll");
   return 0;
 }
 
-BOOL APIENTRY DllMain(HMODULE, DWORD reason, LPVOID) {
-  if (reason != DLL_PROCESS_ATTACH) return TRUE;
-  HANDLE thread = CreateThread(nullptr, 0, load_axite, nullptr, 0, nullptr);
-  if (thread) CloseHandle(thread);
+} // namespace
+
+BOOL APIENTRY DllMain(HMODULE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
+  if (fdwReason != DLL_PROCESS_ATTACH) return TRUE;
+  DisableThreadLibraryCalls(hinstDLL);
+  HANDLE t = CreateThread(nullptr, 0, loadaxite, nullptr, 0, nullptr);
+  if (t) CloseHandle(t);
   return TRUE;
 }

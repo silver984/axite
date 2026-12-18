@@ -1,30 +1,28 @@
-#include "../../fn_wrap.h"
+#include "../../fnwrap.h"
 
 #include <axite/libcocos2d/CCDataVisitor.h>
 #include <axite/libcocos2d/CCObject.h>
 
 namespace {
 
-axite::fn_wrap<void (*)(cocos2d::CCObject*)> const cocos2d_CCObject_ctor("cocos2d::CCObject::CCObject()");
-axite::fn_wrap<void (*)(cocos2d::CCObject*)> const cocos2d_CCObject_dtor("cocos2d::CCObject::~CCObject()");
-axite::fn_wrap<decltype(&cocos2d::CCObject::autorelease)> const
-  cocos2d_CCObject_autorelease("cocos2d::CCObject* cocos2d::CCObject::autorelease()");
-axite::fn_wrap<decltype(&cocos2d::CCObject::copy)> const    cocos2d_CCObject_copy("cocos2d::CCObject* cocos2d::CCObject::copy()");
-axite::fn_wrap<decltype(&cocos2d::CCObject::release)> const cocos2d_CCObject_release("void cocos2d::CCObject::release()");
-axite::fn_wrap<decltype(&cocos2d::CCObject::retain)> const  cocos2d_CCObject_retain("void cocos2d::CCObject::retain()");
-axite::fn_wrap<decltype(&cocos2d::CCObject::retainCount)> const
-  cocos2d_CCObject_retainCount("unsigned int cocos2d::CCObject::retainCount()");
+axite::fnwrap<void (*)(cocos2d::CCObject*)> const              cocos2dCCObjectctor("cocos2dCCObjectCCObject");
+axite::fnwrap<void (*)(cocos2d::CCObject*)> const              cocos2dCCObjectdtor("cocos2dCCObject~CCObject");
+axite::fnwrap<decltype(&cocos2d::CCObject::autorelease)> const cocos2dCCObjectautorelease("cocos2dCCObject*cocos2dCCObjectautorelease");
+axite::fnwrap<decltype(&cocos2d::CCObject::copy)> const        cocos2dCCObjectcopy("cocos2dCCObject*cocos2dCCObjectcopy");
+axite::fnwrap<decltype(&cocos2d::CCObject::release)> const     cocos2dCCObjectrelease("voidcocos2dCCObjectrelease");
+axite::fnwrap<decltype(&cocos2d::CCObject::retain)> const      cocos2dCCObjectretain("voidcocos2dCCObjectretain");
+axite::fnwrap<decltype(&cocos2d::CCObject::retainCount)> const cocos2dCCObjectretainCount("unsignedintcocos2dCCObjectretainCount");
 
 } // namespace
 
 namespace cocos2d {
 
 CCObject::CCObject() {
-  cocos2d_CCObject_ctor(this);
+  cocos2dCCObjectctor(this);
 }
 
 CCObject::~CCObject() {
-  cocos2d_CCObject_dtor(this);
+  cocos2dCCObjectdtor(this);
 }
 
 void CCObject::acceptVisitor(CCDataVisitor& visitor) {
@@ -32,7 +30,7 @@ void CCObject::acceptVisitor(CCDataVisitor& visitor) {
 }
 
 CCObject* CCObject::autorelease() {
-  return cocos2d_CCObject_autorelease(this);
+  return cocos2dCCObjectautorelease(this);
 }
 
 bool CCObject::canEncode() {
@@ -40,7 +38,7 @@ bool CCObject::canEncode() {
 }
 
 CCObject* CCObject::copy() {
-  return cocos2d_CCObject_copy(this);
+  return cocos2dCCObjectcopy(this);
 }
 
 CCObject* CCObject::createWithCoder(DS_Dictionary* p1) {
@@ -62,15 +60,15 @@ bool CCObject::isSingleReference() const {
 }
 
 void CCObject::release() {
-  cocos2d_CCObject_release(this);
+  cocos2dCCObjectrelease(this);
 }
 
 void CCObject::retain() {
-  cocos2d_CCObject_retain(this);
+  cocos2dCCObjectretain(this);
 }
 
 unsigned int CCObject::retainCount() const {
-  return cocos2d_CCObject_retainCount(this);
+  return cocos2dCCObjectretainCount(this);
 }
 
 void CCObject::setObjType(CCObjectType eObjType) {

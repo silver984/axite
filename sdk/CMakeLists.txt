@@ -7,7 +7,7 @@ if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
 endif()
 
 add_library(axite SHARED)
-set_target_properties(axite PROPERTIES OUTPUT_NAME "axite-2.2091-x86_64")
+set_target_properties(axite PROPERTIES OUTPUT_NAME "Axite")
 
 include(GenerateExportHeader)
 
