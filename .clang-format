@@ -56,3 +56,5 @@ SortIncludes:
   Enabled: true
 
 SpaceAfterCStyleCast: true
+
+FixNamespaceComments: false
