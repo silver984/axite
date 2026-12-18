@@ -34,8 +34,9 @@ HWND WINAPI det_CreateWindowExW(DWORD p1, LPCWSTR p2, LPCWSTR p3, DWORD p4, int 
 void shutdown();
 
 VOID WINAPI det_ExitProcess(UINT p1) {
-  shutdown();
   proto_ExitProcess(p1);
+  g_object_unref(interceptor);
+  gum_deinit_embedded();
 }
 
 /* forward decl */
@@ -61,11 +62,6 @@ void init() {
   freopen_s(&fp, "CONOUT$", "w", stderr);
   freopen_s(&fp, "CONIN$", "r", stdin);
   std::ios::sync_with_stdio();
-}
-
-void shutdown() {
-  g_object_unref(interceptor);
-  gum_deinit_embedded();
 }
 
 void launchscan() {
