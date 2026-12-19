@@ -37,9 +37,15 @@ int main(int argc, char* argv[]) {
     while (SDL_PollEvent(&event)) {
       ImGui_ImplSDL3_ProcessEvent(&event);
       switch (event.type) {
-      case SDL_EVENT_QUIT:             isrunning = false; break;
-      case SDL_EVENT_WINDOW_MINIMIZED: iswindowmini = true; break;
-      case SDL_EVENT_WINDOW_RESTORED:  iswindowmini = false; break;
+      case SDL_EVENT_QUIT:
+        isrunning = false;
+        break;
+      case SDL_EVENT_WINDOW_MINIMIZED:
+        iswindowmini = true;
+        break;
+      case SDL_EVENT_WINDOW_RESTORED:
+        iswindowmini = false;
+        break;
       }
     }
 
@@ -61,7 +67,8 @@ int main(int argc, char* argv[]) {
 
     nextns += ns;
     uint64_t const nowns = SDL_GetTicksNS();
-    if (nowns < nextns) SDL_DelayPrecise(nextns - nowns);
+    if (nowns < nextns)
+      SDL_DelayPrecise(nextns - nowns);
     else
       nextns = nowns;
   }

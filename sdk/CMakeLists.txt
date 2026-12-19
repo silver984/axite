@@ -1,6 +1,5 @@
 add_library(axite SHARED)
 set_target_properties(axite PROPERTIES OUTPUT_NAME "Axite")
-target_compile_definitions(axite PRIVATE $<$<CONFIG:Debug>:AXITE_DBG>)
 
 include(GenerateExportHeader)
 
@@ -13,10 +12,13 @@ generate_export_header(
 include(GNUInstallDirs)
 
 target_include_directories(
-  axite PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/2.2091>
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
-  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+  axite
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/2.2091>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+  PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/include
 )
 
 file(GLOB_RECURSE AXITE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)

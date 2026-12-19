@@ -1,15 +1,23 @@
 #include <windows.h>
 
-BOOL APIENTRY DllMain(HMODULE hmod, DWORD reason, LPVOID /* reserved */) {
-  if (reason != DLL_PROCESS_ATTACH) return TRUE;
+namespace {
+
+DWORD worker(LPVOID) {
+  HMODULE hmodaxite     = LoadLibraryW(L"Axite.dll");
+  using fnaxiteinit     = void (*)();
+  fnaxiteinit axiteinit = reinterpret_cast<fnaxiteinit>(GetProcAddress(hmodaxite, "axiteinit"));
+  axiteinit();
+  return 0;
+}
+
+} /* unnamed namespace */
+
+BOOL APIENTRY DllMain(HMODULE hmod, DWORD reason, LPVOID) {
+  if (reason != DLL_PROCESS_ATTACH)
+    return TRUE;
   DisableThreadLibraryCalls(hmod);
-  HANDLE ht = CreateThread(
-    nullptr, 0,
-    +[](LPVOID /* param */) -> DWORD {
-      LoadLibraryW(L"Axite.dll");
-      return 0;
-    },
-    nullptr, 0, nullptr);
-  if (ht) CloseHandle(ht);
+  HANDLE hthread = CreateThread(nullptr, 0, worker, nullptr, 0, nullptr);
+  if (hthread)
+    CloseHandle(hthread);
   return TRUE;
 }

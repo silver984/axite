@@ -1,4 +1,4 @@
-#include "fnwrap.h"
+#include <axite/fnwrap.h>
 
 namespace axite {
 
@@ -16,7 +16,8 @@ void fnwraphndlr::push(fnwrapbase* ptr) {
 }
 
 void fnwraphndlr::resolveall() {
-  for (fnwrapbase* obj : _avail) obj->_resolve();
+  for (fnwrapbase* obj : _avail)
+    obj->_resolve();
   _avail.clear();
 }
 

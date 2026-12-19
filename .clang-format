@@ -20,13 +20,13 @@ AlignAfterOpenBracket: Align
 AlignOperands: AlignAfterOperator
 
 AllowShortFunctionsOnASingleLine: Inline
-AllowShortIfStatementsOnASingleLine: Always
-AllowShortLoopsOnASingleLine: true
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
 AllowShortBlocksOnASingleLine: Always
-AllowShortCaseLabelsOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: false
 AllowShortLambdasOnASingleLine: Empty
-AllowShortEnumsOnASingleLine: true
-AllowShortCompoundRequirementOnASingleLine: true
+AllowShortEnumsOnASingleLine: false
+AllowShortCompoundRequirementOnASingleLine: false
 
 AlignConsecutiveAssignments:
   Enabled: true

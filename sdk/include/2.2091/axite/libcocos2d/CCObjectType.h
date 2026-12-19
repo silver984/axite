@@ -2,6 +2,7 @@
 
 namespace cocos2d {
 
-enum CCObjectType {};
+enum CCObjectType {
+};
 
 } // namespace cocos2d

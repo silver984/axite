@@ -1,4 +1,4 @@
-#include "../../fnwrap.h"
+#include <axite/fnwrap.h>
 
 #include <axite/libcocos2d/CCDataVisitor.h>
 #include <axite/libcocos2d/CCObject.h>
