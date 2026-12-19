@@ -1,102 +1,75 @@
-#include "fnwrap.h"
-
 #include <windows.h>
 
-#include <tlhelp32.h>
+#include <frida-gum.h>
 
 #include <cstdio>
-#include <filesystem>
 #include <iostream>
-#include <system_error>
+#include <iterator>
 
 namespace axite {
-namespace fs = std::filesystem;
-
-HMODULE modhnd = nullptr;
-
-DWORD findmainthread(DWORD selfthreadid) {
-  HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
-  if (snap == INVALID_HANDLE_VALUE) return 0;
-  THREADENTRY32 te{};
-  te.dwSize = sizeof(te);
-  DWORD    besttid{};
-  FILETIME besttime{};
-  if (Thread32First(snap, &te)) {
-    do {
-      if (te.th32OwnerProcessID != GetCurrentProcessId()) continue;
-      if (te.th32ThreadID == selfthreadid) continue;
-      HANDLE thnd = OpenThread(THREAD_QUERY_LIMITED_INFORMATION, FALSE, te.th32ThreadID);
-      if (!thnd) continue;
-      FILETIME creation{}, exit{}, kernel{}, user{};
-      if (GetThreadTimes(thnd, &creation, &exit, &kernel, &user)) {
-        if (besttid == 0 || CompareFileTime(&creation, &besttime) < 0) {
-          besttid  = te.th32ThreadID;
-          besttime = creation;
-        }
-      }
-      CloseHandle(thnd);
-    } while (Thread32Next(snap, &te));
-  }
-  CloseHandle(snap);
-  return besttid;
-}
 
 /* forward decl */
-bool launchscan();
-
+void probehit(GumInvocationContext*, gpointer);
+/* forward decl */
+void launchscan();
 /* forward decl */
 void createconsole();
 
+GumInterceptor*        interceptor = nullptr;
+GumInvocationListener* probe       = nullptr;
+
+/* proc sequence enforcer */
+HANDLE he = nullptr;
+
 void init() {
-  if (launchscan()) createconsole();
+  gum_init_embedded();
+  interceptor = gum_interceptor_obtain();
+  probe       = gum_make_probe_listener(probehit, nullptr, nullptr);
+  gum_interceptor_begin_transaction(interceptor);
+  gpointer              addr = reinterpret_cast<gpointer>(GetProcAddress(GetModuleHandleW(L"user32.dll"), "CreateWindowExW"));
+  GumAttachReturn const res  = gum_interceptor_attach(interceptor, addr, probe, nullptr);
+  gum_interceptor_end_transaction(interceptor);
+  if (res != GUM_ATTACH_OK) return;
+  he = CreateEventW(nullptr, true, false, nullptr);
+  if (!he) return;
+  launchscan();
+  createconsole();
+  /* release wait at probe */
+  SetEvent(he);
 }
 
-/* blocking */
-bool launchscan() {
-  /* find the main thread so we can suspend it later */
-  HANDLE      mainthnd = nullptr;
-  DWORD const maintid  = findmainthread(GetCurrentThreadId());
-  if (!maintid) return false;
-  mainthnd = OpenThread(THREAD_SUSPEND_RESUME, FALSE, maintid);
-  if (!mainthnd) return false;
-  /* main thread is resumed after scanner is done */
-  /* i tried hooking window creation before until i realized we want axite's modifications even before that */
-  SuspendThread(mainthnd);
-  wchar_t     modfilename[MAX_PATH]{};
-  DWORD const len = GetModuleFileNameW(modhnd, modfilename, MAX_PATH);
-  if (len == 0 || len >= MAX_PATH) {
-    ResumeThread(mainthnd);
-    CloseHandle(mainthnd);
-    return false;
-  }
-  std::error_code ec;
-  fs::path const  path = fs::weakly_canonical(fs::path(modfilename).parent_path() / L"AxiteScanner.exe", ec);
-  if (ec) {
-    ResumeThread(mainthnd);
-    CloseHandle(mainthnd);
-    return false;
-  }
-  std::wstring const pathwstr = path.wstring();
-  std::wstring const wdwstr   = path.parent_path().wstring();
-  STARTUPINFOW       si{};
-  si.cb          = sizeof(si);
+/* invoke upon proc window create */
+void probehit(GumInvocationContext* /* ic */, gpointer /* userdata */) {
+  if (he) WaitForSingleObject(he, INFINITE);
+  gum_interceptor_detach(interceptor, probe);
+  g_object_unref(probe);
+}
+
+void launchscan() {
+  /* create working dir str */
+  DWORD const buflen = GetCurrentDirectoryW(0, nullptr);
+  if (!buflen) return;
+  size_t const bufsize = buflen * sizeof(wchar_t);
+  wchar_t*     wdwstr  = reinterpret_cast<wchar_t*>(alloca(bufsize));
+  DWORD const  strlen  = GetCurrentDirectoryW(buflen, wdwstr);
+  if (!strlen || strlen >= buflen) return;
+  /* create scanner file path */
+  constexpr wchar_t namewstr[] = L"AxiteScanner.exe";
+  size_t const      fpbuflen   = buflen + std::size(namewstr);
+  wchar_t*          fpwstr     = reinterpret_cast<wchar_t*>(alloca(fpbuflen * sizeof(wchar_t)));
+  int const         fpstrlen   = swprintf(fpwstr, fpbuflen, L"%ls\\%ls", wdwstr, namewstr);
+  if (fpstrlen < 0 || static_cast<size_t>(fpstrlen) >= fpbuflen) return;
+  /* setup proc create */
+  STARTUPINFOW si{};
+  si.cb          = sizeof(STARTUPINFOW);
   si.dwFlags     = STARTF_USESHOWWINDOW;
   si.wShowWindow = SW_HIDE;
   PROCESS_INFORMATION pi{};
-  BOOL const          res = CreateProcessW(pathwstr.c_str(), nullptr, nullptr, nullptr, FALSE, 0, nullptr, wdwstr.c_str(), &si, &pi);
-  if (res != TRUE) {
-    ResumeThread(mainthnd);
-    CloseHandle(mainthnd);
-    return false;
-  }
+  BOOL const          res = CreateProcessW(fpwstr, nullptr, nullptr, nullptr, false, 0, nullptr, wdwstr, &si, &pi);
+  if (!res) return;
   WaitForSingleObject(pi.hProcess, INFINITE);
   CloseHandle(pi.hProcess);
   CloseHandle(pi.hThread);
-  /* resolve all function trampolines to thunked functions */
-  fnwraphndlr::get()->resolveall();
-  ResumeThread(mainthnd);
-  CloseHandle(mainthnd);
-  return true;
 }
 
 void createconsole() {
@@ -110,17 +83,16 @@ void createconsole() {
 
 } /* namespace axite */
 
-BOOL APIENTRY DllMain(HMODULE hnd, DWORD reason, LPVOID /* reserved */) {
+BOOL APIENTRY DllMain(HMODULE hmod, DWORD reason, LPVOID /* reserved */) {
   if (reason != DLL_PROCESS_ATTACH) return TRUE;
-  DisableThreadLibraryCalls(hnd);
-  axite::modhnd = hnd;
-  HANDLE t      = CreateThread(
+  DisableThreadLibraryCalls(hmod);
+  HANDLE ht = CreateThread(
     nullptr, 0,
-    +[](LPVOID) -> DWORD {
+    +[](LPVOID /* param */) -> DWORD {
       axite::init();
       return 0;
     },
     nullptr, 0, nullptr);
-  if (t) CloseHandle(t);
+  if (ht) CloseHandle(ht);
   return TRUE;
 }

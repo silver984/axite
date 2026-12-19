@@ -1,5 +1,6 @@
 add_library(axite SHARED)
 set_target_properties(axite PROPERTIES OUTPUT_NAME "Axite")
+target_compile_definitions(axite PRIVATE $<$<CONFIG:Debug>:AXITE_DBG>)
 
 include(GenerateExportHeader)
 
