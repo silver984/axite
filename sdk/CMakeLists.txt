@@ -1,11 +1,3 @@
-if(NOT WIN32)
-  message(FATAL_ERROR "Axite SDK doesn't support the current operating system")
-  endif()
-  
-if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
-  message(FATAL_ERROR "Axite SDK is strictly 64-bit")
-endif()
-
 add_library(axite SHARED)
 set_target_properties(axite PROPERTIES OUTPUT_NAME "Axite")
 
@@ -127,3 +119,11 @@ target_link_libraries(
 )
 
 target_link_libraries(axite PRIVATE frida_gum)
+
+if (DEFINED AXITE_RUNTIME_OUTPUT_DIRECTORY)
+  add_custom_command(
+    TARGET axite POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:axite> ${AXITE_RUNTIME_OUTPUT_DIRECTORY}
+    VERBATIM
+  )
+endif()

@@ -70,3 +70,11 @@ target_link_libraries(
   glad
   imgui
 )
+
+if (DEFINED AXITE_RUNTIME_OUTPUT_DIRECTORY)
+  add_custom_command(
+    TARGET axite_scanner POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:axite_scanner> ${AXITE_RUNTIME_OUTPUT_DIRECTORY}
+    VERBATIM
+  )
+endif()
